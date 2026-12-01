@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,800&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="landing.css?v=4">
+<link rel="stylesheet" href="landing.css?v=6">
 </head>
 <body>
 <!-- Iconos reutilizables -->
@@ -33,7 +33,12 @@
   <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
   <symbol id="i-estrella" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
   <symbol id="i-flecha" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></symbol>
-  <symbol id="i-regalo" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="i-banco" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V11"/><path d="M19 21V11"/><path d="M9.5 21V11"/><path d="M14.5 21V11"/><path d="M12 3 3 8h18z"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-tarjeta" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-check"viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-regalo"viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
 </svg>
 
 <nav class="nav" id="nav">
@@ -85,7 +90,48 @@
     <li><b>Elige tu modelo</b><span>Mira las fotos y encuentra la pijama que te encanta.</span></li>
     <li><b>Escríbenos por WhatsApp</b><span>Toca “¡La quiero!” y el mensaje se envía con el modelo elegido.</span></li>
     <li><b>Confirma tu pedido</b><span>Te respondemos con disponibilidad, talla y entrega.</span></li>
+    <li><b>Realiza tu pago</b><span>Deposita o transfiere a <a href="#pago">nuestra cuenta</a> y envíanos el comprobante.</span></li>
   </ol>
+</section>
+
+<section class="pago" id="pago">
+  <div class="pago-in">
+    <div class="pago-texto">
+      <span class="pago-etiqueta"><svg><use href="#i-banco"/></svg>Pagos y depósitos</span>
+      <h2>Datos para tu <em>pago</em></h2>
+      <p>Haz tu depósito o transferencia a esta cuenta y envíanos la foto del comprobante por WhatsApp para confirmar tu pedido.</p>
+      <div class="pago-acciones">
+        <button class="btn btn-pri js-copiar-todo" data-msg="Datos de pago copiados"><svg><use href="#i-copiar"/></svg>Copiar todos los datos</button>
+        <a class="btn btn-sec js-pago-wa" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Enviar comprobante</a>
+      </div>
+      <p class="pago-nota"><svg><use href="#i-clip"/></svg>Al abrir WhatsApp, adjunta la foto de tu comprobante antes de enviar el mensaje.</p>
+    </div>
+
+    <div class="tarjeta-banco">
+      <span class="tb-brillo" aria-hidden="true"></span>
+      <div class="tb-cabeza">
+        <div class="tb-banco">
+          <b>Banco Pichincha</b>
+          <small>Cuenta de ahorros</small>
+        </div>
+        <span class="tb-chip" aria-hidden="true"></span>
+      </div>
+      <div class="tb-campo tb-numero">
+        <div><span>Número de cuenta</span><b>2204754282</b></div>
+        <button class="tb-copiar" data-copiar="2204754282" data-msg="Número de cuenta copiado" aria-label="Copiar número de cuenta"><svg><use href="#i-copiar"/></svg></button>
+      </div>
+      <div class="tb-pie">
+        <div class="tb-campo">
+          <div><span>Titular</span><b>DOMENICA LUCITANIA NOBOA CHIMBORAZO</b></div>
+          <button class="tb-copiar" data-copiar="DOMENICA LUCITANIA NOBOA CHIMBORAZO" data-msg="Nombre del titular copiado" aria-label="Copiar nombre del titular"><svg><use href="#i-copiar"/></svg></button>
+        </div>
+        <div class="tb-campo">
+          <div><span>Cédula</span><b>1207074616</b></div>
+          <button class="tb-copiar" data-copiar="1207074616" data-msg="Cédula copiada" aria-label="Copiar cédula"><svg><use href="#i-copiar"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -104,6 +150,13 @@
     <button class="flecha der" onclick="verModal(galerias[actual].idx + 1)" aria-label="Siguiente">&#10095;</button>
   </div>
   <div id="thumbs"></div>
+</div>
+
+<!-- Datos de pago de una prenda: se llena con una copia de la sección #pago -->
+<div class="pm" id="pagoModal" role="dialog" aria-modal="true" aria-label="Datos de pago">
+  <div class="pm-caja" id="pagoModalCaja">
+    <button class="pm-cerrar" id="pagoCerrar" aria-label="Cerrar">&times;</button>
+  </div>
 </div>
 
 <!-- Promo navideña: aparece al entrar y al cerrarla queda escondida en el borde derecho -->
@@ -137,12 +190,13 @@
 </aside>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const $ = id => document.getElementById(id);
 const base = location.origin + location.pathname;
-const waLink = msg => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+// Se usa api.whatsapp.com y no wa.me: la redirección de wa.me cambia los emojis por "�"
+const waLink = msg => `https://api.whatsapp.com/send?phone=${WHATSAPP}&text=${encodeURIComponent(msg)}`;
 
 const galerias = {};
 let actual = null;
@@ -161,7 +215,9 @@ addEventListener("scroll", () => nav.classList.toggle("scroll", scrollY > 20), {
 $("grid").innerHTML = Array(8).fill(`<article class="card esqueleto"><div class="carousel"></div>
   <div class="info"><div class="linea corta"></div><div class="linea"></div><div class="linea boton"></div></div></article>`).join("");
 
-const tallasDe = p => String(p.talla ?? "").split(/[,/]/).map(t => t.trim()).filter(Boolean);
+// Tallas de la prenda en el orden oficial (XS → XXL)
+const tallasDe = p => TALLAS.filter(t => p.tallas?.includes(t));
+const precioTxt = p => p.precio != null ? `$${Number(p.precio).toFixed(2)}` : "";
 
 async function cargar() {
   const { data, error } = await sb.from(TABLA).select("*").eq("disponible", true).order("id", { ascending: false });
@@ -172,7 +228,7 @@ async function cargar() {
   $("heroCuenta").textContent = `${data.length} ${data.length === 1 ? "modelo disponible" : "modelos disponibles"}`;
   data.forEach(p => galerias[p.id] = { imgs: p.imagenes?.length ? p.imagenes : [p.imagen_url], idx: 0 });
 
-  const tallas = [...new Set(data.flatMap(tallasDe))];
+  const tallas = TALLAS.filter(t => data.some(p => tallasDe(p).includes(t)));
   $("tallas").innerHTML = tallas.length > 1
     ? ["", ...tallas].map(t => `<button class="chip${t ? "" : " activo"}" data-talla="${esc(t)}">${t ? "Talla " + esc(t) : "Todas"}</button>`).join("")
     : "";
@@ -206,10 +262,11 @@ function tarjeta(p) {
   const g = galerias[p.id];
   const multi = g.imgs.length > 1;
   const msg = `Hola, me gustaria obtener mas informacion acerca de esta pijama: ${base}?p=${p.id}`;
+  const ts = tallasDe(p);
   return `<article class="card revelar" id="p${p.id}">
     <div class="carousel" data-id="${p.id}">
       <img id="img${p.id}" src="${esc(g.imgs[g.idx])}" alt="Pijama #${p.id}" loading="lazy" onclick="abrir(${p.id})">
-      ${p.precio != null ? `<span class="precio-tag">$${Number(p.precio).toFixed(2)}</span>` : ""}
+      ${p.precio != null ? `<span class="precio-tag">${precioTxt(p)}</span>` : ""}
       <button class="compartir" onclick="compartir(${p.id})" aria-label="Compartir"><svg><use href="#i-compartir"/></svg></button>
       ${multi ? `<button class="flecha izq" onclick="mover(${p.id}, -1)" aria-label="Anterior">&#10094;</button>
       <button class="flecha der" onclick="mover(${p.id}, 1)" aria-label="Siguiente">&#10095;</button>
@@ -218,8 +275,11 @@ function tarjeta(p) {
     <div class="info">
       <span class="cod">Código #${p.id}</span>
       ${p.descripcion ? `<span class="desc">${esc(p.descripcion)}</span>` : ""}
-      ${p.talla ? `<span class="talla">Talla: ${esc(p.talla)}</span>` : ""}
-      <a class="btn-wa" target="_blank" rel="noopener" href="${waLink(msg)}"><svg><use href="#i-wa"/></svg>¡La quiero!</a>
+      ${ts.length ? `<div class="tallas-p"><span>${ts.length > 1 ? "Tallas" : "Talla"}</span>${ts.map(t => `<i>${t}</i>`).join("")}</div>` : ""}
+      <div class="acciones">
+        <a class="btn-wa" target="_blank" rel="noopener" href="${waLink(msg)}"><svg><use href="#i-wa"/></svg>¡La quiero!</a>
+        <button class="btn-pagar" onclick="abrirPago(${p.id})" title="Datos de pago" aria-label="Ver datos de pago"><svg><use href="#i-tarjeta"/></svg><span>Cómo pagar</span></button>
+      </div>
     </div>
   </article>`;
 }
@@ -345,6 +405,80 @@ document.addEventListener("keydown", e => {
 
 cargar();
 
+// ---------- Datos de pago ----------
+const seccionPago = $("pago").querySelector(".pago-in");
+seccionPago.querySelector(".js-copiar-todo").dataset.copiar = [
+  "Banco Pichincha",
+  "Cuenta de ahorros",
+  "N.º de cuenta: 2204754282",
+  "Titular: DOMENICA LUCITANIA NOBOA CHIMBORAZO",
+  "Cédula: 1207074616",
+].join("\n");
+seccionPago.querySelector(".js-pago-wa").href = waLink("Hola, ya realicé el pago de mi pedido. Te envío la foto del comprobante 🧾👇");
+
+// Modal de pago de una prenda: copia exacta de la sección + la prenda y su link en el mensaje
+const pm = $("pagoModal");
+let focoPrevio = null;
+
+function abrirPago(id) {
+  const p = productos.find(x => x.id === id);
+  if (!p) return;
+  const ts = tallasDe(p);
+  const copia = seccionPago.cloneNode(true);
+  copia.querySelector(".pago-texto p").insertAdjacentHTML("afterend", `<div class="pm-prenda">
+    <img src="${esc(galerias[id].imgs[0])}" alt="">
+    <div><small>Estás pagando</small><b>Pijama #${id}</b>
+    <span>${[precioTxt(p), ts.length ? `Talla ${ts.join(", ")}` : ""].filter(Boolean).join(" · ")}</span></div>
+  </div>`);
+  copia.querySelector(".js-pago-wa").href = waLink(
+    `Hola 👋 Ya realicé el pago de esta pijama (#${id}):\n${base}?p=${id}\n\nTe envío la foto del comprobante 🧾👇`);
+  $("pagoModalCaja").querySelector(".pago-in")?.remove();
+  $("pagoModalCaja").append(copia);
+  $("pagoModalCaja").scrollTop = 0;
+  focoPrevio = document.activeElement;
+  pm.classList.add("abierto");
+  document.body.style.overflow = "hidden";
+  $("pagoCerrar").focus({ preventScroll: true });
+}
+
+function cerrarPago() {
+  if (!pm.classList.contains("abierto")) return;
+  pm.classList.remove("abierto");
+  document.body.style.overflow = "";
+  focoPrevio?.focus({ preventScroll: true });
+}
+
+pm.addEventListener("click", e => { if (e.target === pm) cerrarPago(); });
+$("pagoCerrar").addEventListener("click", cerrarPago);
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarPago(); });
+
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; }
+  catch {
+    // Respaldo para navegadores sin acceso al portapapeles
+    const t = Object.assign(document.createElement("textarea"), { value: texto, readOnly: true });
+    t.style.cssText = "position:fixed;top:0;opacity:0";
+    document.body.append(t);
+    t.select();
+    const ok = document.execCommand("copy");
+    t.remove();
+    if (!ok) prompt("Copia los datos:", texto);
+    return ok;
+  }
+}
+
+// Delegado: sirve igual para la sección y para la copia dentro del modal
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-copiar]");
+  if (!b || !await copiar(b.dataset.copiar)) return;
+  aviso(b.dataset.msg || "Copiado");
+  const icono = b.querySelector("use");
+  b.classList.add("ok");
+  icono.setAttribute("href", "#i-check");
+  clearTimeout(b.t);
+  b.t = setTimeout(() => { b.classList.remove("ok"); icono.setAttribute("href", "#i-copiar"); }, 1600);
+});
+
 // ---------- Promo navideña ----------
 const nv = $("nv"), nvLat = $("nvLateral");
 const conHover = matchMedia("(hover: hover)");
@@ -382,7 +516,7 @@ $("nvLuces").innerHTML =
   }).join("");
 
 function abrirNv() {
-  if ($("modal").classList.contains("abierto")) return setTimeout(abrirNv, 1500);
+  if ($("modal").classList.contains("abierto") || pm.classList.contains("abierto")) return setTimeout(abrirNv, 1500);
   nvLat.classList.remove("ver", "abierta");
   nv.classList.remove("minimizando");
   nv.classList.add("ver");

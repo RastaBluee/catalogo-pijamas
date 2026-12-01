@@ -14,10 +14,18 @@ button.del { background: #d9534f; }
 .msg { color: #c0587e; margin-top: 8px; }
 .hidden { display: none; }
 
-/* Precio, talla y disponible en una línea */
-.fila { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; align-items: end; }
+/* Precio y disponible en una línea */
+.fila { display: grid; grid-template-columns: minmax(0, 220px) auto; gap: 12px; align-items: end; }
 .box .fila .check { display: flex; align-items: center; gap: 6px; margin: 0 0 9px; white-space: nowrap; }
-@media (max-width: 480px) { .fila { grid-template-columns: 1fr 1fr; } }
+
+/* Selector de tallas */
+.tallas-sel { display: flex; flex-wrap: wrap; gap: 8px; }
+.box .talla-op { display: block; margin: 0; cursor: pointer; }
+.talla-op input { position: absolute; opacity: 0; pointer-events: none; }
+.talla-op span { display: block; min-width: 52px; padding: 8px 12px; border: 2px solid #ecc6d5; border-radius: 999px; background: #fff; color: #555; font-weight: 700; text-align: center; transition: background .15s, color .15s, border-color .15s; user-select: none; }
+.talla-op:hover span { border-color: #c0587e; }
+.talla-op input:checked + span { background: #c0587e; border-color: #c0587e; color: #fff; }
+.talla-op input:focus-visible + span { outline: 2px solid #c0587e; outline-offset: 2px; }
 
 /* Miniaturas del formulario */
 .previas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }

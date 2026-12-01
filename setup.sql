@@ -4,7 +4,9 @@ create table if not exists public.catalogo_pijamas (
   imagen_url text not null,
   descripcion text,
   precio numeric(10,2),
-  talla text,
+  -- Varias tallas por prenda, solo de la lista fija (igual que TALLAS en config.js)
+  tallas text[] not null default '{}'
+    constraint catalogo_tallas_validas check (tallas <@ array['XS','S','M','L','XL','XXL']::text[]),
   disponible boolean not null default true,
   created_at timestamptz not null default now()
 );

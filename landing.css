@@ -127,7 +127,17 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .info { display: flex; flex-direction: column; gap: 8px; flex: 1; padding: 14px 16px 16px; }
 .info .cod { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--rosa); }
 .info .desc { line-height: 1.4; white-space: pre-line; }
-.info .talla { align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--lila); color: #5d4590; font-size: .82rem; font-weight: 700; }
+.tallas-p { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.tallas-p span { margin-right: 2px; color: var(--suave); font-size: .8rem; font-weight: 700; }
+.tallas-p i { min-width: 30px; padding: 3px 8px; border-radius: 999px; background: var(--lila); color: #5d4590; font-size: .8rem; font-style: normal; font-weight: 800; text-align: center; }
+
+/* ¡La quiero! + botoncito de datos de pago */
+.acciones { display: flex; gap: 8px; margin-top: auto; }
+.acciones .btn-wa { flex: 1; min-width: 0; margin-top: 0; }
+.btn-pagar { flex: none; display: grid; place-items: center; width: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--rosa-claro), var(--lila)); color: var(--rosa-osc); font-size: 1.3rem; box-shadow: 0 8px 16px -10px rgba(156, 61, 98, .6); transition: transform .25s var(--ease), background .25s, color .25s, box-shadow .25s; }
+.btn-pagar span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.btn-pagar:hover { transform: translateY(-2px); background: linear-gradient(135deg, var(--rosa), #a57be0); color: #fff; box-shadow: 0 12px 20px -10px rgba(156, 61, 98, .8); }
+.btn-pagar:active { transform: scale(.95); }
 .btn-wa { position: relative; overflow: hidden; margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 14px; background: linear-gradient(135deg, var(--verde) 0%, var(--verde-osc) 100%); color: #fff; font-size: 1.05rem; font-weight: 800; white-space: nowrap; text-decoration: none; box-shadow: 0 10px 18px -10px rgba(19, 168, 75, .8); transition: transform .25s var(--ease), box-shadow .25s; }
 .btn-wa svg { font-size: 1.25em; transition: transform .35s var(--ease); }
 /* Destello que recorre el botón cada pocos segundos para atraer la mirada */
@@ -139,10 +149,22 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 @media (max-width: 560px) {
   .info { padding: 10px 10px 12px; gap: 6px; font-size: .9rem; }
   .btn-wa { font-size: .95rem; padding: 10px 8px; border-radius: 12px; }
+  .acciones { gap: 6px; }
+  .acciones .btn-wa { gap: 5px; padding: 10px 6px; font-size: .9rem; }
+  .acciones .btn-wa svg { font-size: 1.1em; }
+  .btn-pagar { width: 38px; border-radius: 12px; font-size: 1.1rem; }
+  .tallas-p i { min-width: 26px; padding: 2px 7px; font-size: .75rem; }
   .precio-tag { top: 8px; left: 8px; font-size: .82rem; padding: 4px 9px; }
   .compartir { top: 6px; right: 6px; width: 30px; height: 30px; }
   .marca { font-size: 1rem; white-space: nowrap; }
   .nav-wa { padding: 7px 12px; font-size: .85rem; }
+}
+/* Celulares angostos: el botón de pago pasa debajo, con texto */
+@media (max-width: 355px) {
+  .acciones { flex-direction: column; }
+  .btn-pagar { display: flex; align-items: center; justify-content: center; gap: 6px; width: auto; padding: 7px; font-size: .82rem; font-weight: 800; }
+  .btn-pagar svg { font-size: 1.15rem; }
+  .btn-pagar span { position: static; width: auto; height: auto; clip-path: none; }
 }
 
 /* Esqueleto mientras carga */
@@ -165,6 +187,84 @@ svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2
 .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 12px; border-radius: 50%; background: linear-gradient(135deg, var(--rosa-claro), var(--lila)); color: var(--rosa-osc); font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: 1.2rem; }
 .pasos li b { display: block; margin-bottom: 4px; }
 .pasos li span { color: var(--suave); font-size: .95rem; }
+.pasos li a { color: var(--rosa); font-weight: 700; text-underline-offset: 3px; }
+
+/* ---------- Datos de pago ---------- */
+.pago { max-width: 1000px; margin: 0 auto; padding: 0 16px 70px; scroll-margin-top: 70px; }
+.pago-in { position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: clamp(28px, 5vw, 56px); padding: clamp(24px, 4.5vw, 48px); border-radius: 28px; background: linear-gradient(135deg, #fff 0%, #fff4f8 100%); box-shadow: var(--sombra); }
+.pago-in::before { content: ""; position: absolute; width: 320px; height: 320px; right: -60px; bottom: -140px; border-radius: 50%; background: var(--lila); filter: blur(60px); opacity: .8; pointer-events: none; }
+.pago-texto { position: relative; }
+.pago-etiqueta { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: var(--rosa-claro); color: var(--rosa-osc); font-weight: 800; font-size: .8rem; letter-spacing: .04em; }
+.pago-in h2 { margin: 14px 0 10px; font-family: "Fraunces", Georgia, serif; font-weight: 800; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.08; letter-spacing: -.01em; }
+.pago-in h2 em { font-style: italic; background: linear-gradient(100deg, var(--rosa) 0%, #e07aa0 50%, #a57be0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pago-in p { margin: 0; color: var(--suave); line-height: 1.55; }
+.pago-acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.pago-acciones .btn { padding: 12px 20px; }
+.pago-acciones .btn-sec { color: var(--verde-osc); }
+.pago-in p.pago-nota { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; padding: 10px 12px; border-radius: 14px; background: rgba(233, 222, 252, .55); color: #5d4590; font-size: .88rem; font-weight: 600; line-height: 1.4; text-align: left; }
+.pago-nota svg { margin-top: 2px; font-size: 1.05rem; }
+
+/* Tarjeta estilo bancaria */
+.tarjeta-banco { position: relative; overflow: hidden; width: 100%; max-width: 430px; justify-self: center; padding: 22px 22px 20px; border-radius: 22px; color: #fff; text-align: left; background: radial-gradient(90% 70% at 100% 0%, rgba(255, 255, 255, .22) 0%, transparent 60%), linear-gradient(135deg, #8a3358 0%, var(--rosa) 48%, #9a72d6 100%); box-shadow: 0 28px 50px -22px rgba(156, 61, 98, .8), inset 0 0 0 1px rgba(255, 255, 255, .18); transform: rotate(-2deg); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.tarjeta-banco:hover { transform: rotate(0) translateY(-4px); box-shadow: 0 34px 60px -24px rgba(156, 61, 98, .9), inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.tarjeta-banco::before, .tarjeta-banco::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none; }
+.tarjeta-banco::before { width: 240px; height: 240px; right: -90px; top: -110px; border: 28px solid rgba(255, 255, 255, .08); }
+.tarjeta-banco::after { width: 200px; height: 200px; left: -70px; bottom: -120px; background: rgba(255, 255, 255, .07); }
+.tb-brillo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tb-brillo::after { content: ""; position: absolute; top: 0; left: -60%; width: 35%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .22), transparent); transform: skewX(-20deg); animation: destello 6s ease-in-out infinite; }
+
+.tb-cabeza { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.tb-banco b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+.tb-banco small { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255, 255, 255, .18); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.tb-chip { position: relative; flex: none; width: 44px; height: 34px; border-radius: 7px; background: linear-gradient(135deg, #ffe9a8, #e8b547 55%, #f8d97f); box-shadow: inset 0 0 0 1px rgba(110, 70, 0, .25); }
+.tb-chip::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, transparent 46%, rgba(110, 70, 0, .3) 46% 54%, transparent 54%), linear-gradient(transparent 31%, rgba(110, 70, 0, .3) 31% 37%, transparent 37% 63%, rgba(110, 70, 0, .3) 63% 69%, transparent 69%); }
+
+.tb-campo { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tb-campo > div { min-width: 0; }
+.tb-campo span { display: block; margin-bottom: 3px; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.tb-campo b { display: block; font-weight: 800; line-height: 1.25; }
+.tb-numero { margin: 28px 0 18px; }
+.tb-numero b { font-size: clamp(1.45rem, 6vw, 1.95rem); letter-spacing: .1em; font-variant-numeric: tabular-nums; text-shadow: 0 2px 10px rgba(60, 10, 35, .25); }
+.tb-pie { position: relative; z-index: 1; display: grid; gap: 12px; padding-top: 14px; border-top: 1px dashed rgba(255, 255, 255, .4); }
+.tb-pie b { font-size: .98rem; letter-spacing: .02em; }
+.tb-copiar { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(255, 255, 255, .18); color: #fff; font-size: 1.05rem; transition: background .2s, color .2s, transform .25s var(--ease); }
+.tb-copiar:hover { background: rgba(255, 255, 255, .32); transform: scale(1.08); }
+.tb-copiar:active { transform: scale(.94); }
+.tb-copiar.ok, .pago-acciones .btn.ok { background: #fff; color: var(--verde-osc); }
+
+@media (max-width: 760px) {
+  .pago-in { grid-template-columns: 1fr; text-align: center; }
+  .pago-acciones { justify-content: center; }
+  .tarjeta-banco { transform: none; }
+}
+@media (max-width: 400px) {
+  .pago-in { padding: 22px 14px; border-radius: 24px; }
+  .tarjeta-banco { padding: 18px 16px 16px; }
+  .tb-banco small { white-space: nowrap; }
+  .pago-acciones .btn { flex: 1 1 100%; }
+}
+
+/* ---------- Modal de pago de una prenda ---------- */
+.pm { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(32, 18, 26, .6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.pm.abierto { opacity: 1; visibility: visible; }
+.pm-caja { position: relative; width: min(920px, 100%); max-height: calc(100dvh - 32px); overflow: hidden auto; border-radius: 28px; overscroll-behavior: contain; transform: translateY(24px) scale(.96); transition: transform .45s var(--ease); scrollbar-width: thin; }
+.pm.abierto .pm-caja { transform: none; }
+.pm-caja .pago-in { box-shadow: 0 30px 70px -20px rgba(32, 18, 26, .6); }
+.pm-cerrar { position: absolute; top: 12px; right: 12px; z-index: 3; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: var(--rosa-osc); font-size: 1.6rem; line-height: 1; box-shadow: var(--sombra); transition: transform .3s var(--ease), background .2s; }
+.pm-cerrar:hover { background: var(--rosa-claro); transform: rotate(90deg); }
+
+.pm-prenda { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 10px; border-radius: 16px; background: #fff; box-shadow: var(--sombra); text-align: left; }
+.pm-prenda img { flex: none; width: 52px; height: 66px; border-radius: 10px; object-fit: cover; background: var(--rosa-claro); }
+.pm-prenda small { display: block; color: var(--suave); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.pm-prenda b { display: block; font-family: "Fraunces", Georgia, serif; font-size: 1.1rem; }
+.pm-prenda span { color: var(--rosa-osc); font-size: .9rem; font-weight: 700; }
+
+@media (max-width: 760px) {
+  .pm { align-items: flex-end; padding: 10px 10px 0; }
+  .pm-caja { max-height: calc(100dvh - 24px); border-radius: 24px 24px 0 0; transform: translateY(100%); }
+  .pm-caja .pago-in { border-radius: 24px 24px 0 0; padding-top: 30px; }
+  .pm-prenda { max-width: 430px; margin-left: auto; margin-right: auto; }
+}
 
 footer { padding: 30px 16px 90px; text-align: center; color: var(--suave); font-size: .9rem; background: linear-gradient(180deg, var(--crema), #fbe9f0); }
 footer .marca { justify-content: center; margin-bottom: 6px; }

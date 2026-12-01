@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin Catálogo</title>
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <header><h1>Panel administrativo</h1></header>
@@ -29,9 +29,10 @@
         <label>Descripción</label><textarea id="descripcion" rows="4"></textarea>
         <div class="fila">
           <div><label>Precio</label><input type="number" id="precio" step="0.01" min="0"></div>
-          <div><label>Talla</label><input type="text" id="talla"></div>
           <label class="check"><input type="checkbox" id="disponible" checked> Disponible</label>
         </div>
+        <label>Tallas (puedes marcar varias)</label>
+        <div class="tallas-sel" id="tallas"></div>
         <button id="btnGuardar">Guardar</button>
         <button type="button" class="sec hidden" id="btnCancelar">Cancelar</button>
         <p id="nuevaMsg" class="msg"></p>
@@ -49,10 +50,16 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+// Selector de tallas (casillas a partir de la lista fija de config.js)
+$("tallas").innerHTML = TALLAS.map(t => `<label class="talla-op"><input type="checkbox" value="${t}"><span>${t}</span></label>`).join("");
+const casillasTalla = () => [...$("tallas").querySelectorAll("input")];
+const leerTallas = () => casillasTalla().filter(c => c.checked).map(c => c.value);
+const marcarTallas = (ts = []) => casillasTalla().forEach(c => c.checked = ts.includes(c.value));
 
 async function mostrar() {
   const { data: { session } } = await sb.auth.getSession();
@@ -166,7 +173,7 @@ function editar(id) {
   items = fotos(p).map(url => ({ url }));
   $("descripcion").value = p.descripcion ?? "";
   $("precio").value = p.precio ?? "";
-  $("talla").value = p.talla ?? "";
+  marcarTallas(p.tallas);
   $("disponible").checked = p.disponible;
   $("tituloForm").textContent = `Editar pijama #${id}`;
   $("btnGuardar").textContent = "Guardar cambios";
@@ -199,7 +206,7 @@ $("fNueva").onsubmit = async e => {
       imagenes,
       descripcion: $("descripcion").value.trim() || null,
       precio: precio === "" ? null : Number(precio),
-      talla: $("talla").value.trim() || null,
+      tallas: leerTallas(),
       disponible: $("disponible").checked,
     };
     const res = editando
@@ -223,7 +230,7 @@ async function listar() {
   if (error) { $("lista").innerHTML = `<p>${esc(error.message)}</p>`; return; }
   $("lista").innerHTML = data.map(p => `<div class="item">
     <div class="item-info">
-      <b>#${p.id}</b>${p.talla ? " · Talla " + esc(p.talla) : ""}${p.precio != null ? " · $" + Number(p.precio).toFixed(2) : ""}
+      <b>#${p.id}</b>${p.tallas?.length ? " · Talla " + esc(p.tallas.join(", ")) : ""}${p.precio != null ? " · $" + Number(p.precio).toFixed(2) : ""}
       ${p.descripcion ? `<div class="item-desc">${esc(p.descripcion)}</div>` : ""}
     </div>
     <div class="item-acc">
